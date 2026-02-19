@@ -1,9 +1,13 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 
-namespace Employee.Infrastructure.Context;
+namespace Employee.Domain.Entities;
 
-public class ApplicationDbContext:DbContext //inheriting
+public class ApplicationDbContext : DbContext //inheriting
 {
+    public ApplicationDbContext(DbContextOptions options) : base(options)
+    {
+    }
+        public DbSet<EmployeeEntity> Employees {get; set;}
 
 }
